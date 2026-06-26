@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Detector</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        h1 { color: #333; }
+        textarea { width: 100%; padding: 10px; font-size: 16px; }
+        button { margin-top: 10px; padding: 10px 20px; background: #0062ff; color: white; border: none; cursor: pointer; font-size: 16px; border-radius: 4px; }
+        button:hover { background: #0043ce; }
+        #output { margin-top: 20px; padding: 15px; background: #f4f4f4; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>Emotion Detector</h1>
+    <p>Enter text below to detect emotions using Watson NLP:</p>
+    <textarea id="textInput" rows="5" placeholder="Type your text here..."></textarea>
+    <br>
+    <button onclick="detectEmotion()">Analyse Emotion</button>
+    <div id="output"></div>
+
+    <script>
+        function detectEmotion() {
+            const text = document.getElementById('textInput').value;
+            fetch('/emotionDetector?textToAnalyse=' + encodeURIComponent(text))
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('output').innerText = data;
+                })
+                .catch(err => {
+                    document.getElementById('output').innerText = 'Error: ' + err;
+                });
+        }
+    </script>
+</body>
+</html>
